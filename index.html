@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RETRO ARCADE HUB | 웹 게임 포털</title>
+  <link rel="stylesheet" href="./assets/css/portal.css" />
+</head>
+<body>
+  <div class="portal-container">
+    <header class="portal-header">
+      <div class="badge">ARCADE COLLECTION</div>
+      <h1 class="main-title">MY WEB <span>ARCADE</span></h1>
+      <p class="subtitle">플레이할 게임을 선택하세요. 새로운 게임은 계속 업데이트됩니다.</p>
+    </header>
+
+    <main>
+      <section id="game-grid" class="game-grid"></section>
+    </main>
+
+    <footer class="portal-footer">
+      <p>© 2026 Web Arcade Hub. Built with Vanilla HTML/CSS/JS.</p>
+    </footer>
+  </div>
+
+  <div id="toast-modal" class="toast hidden">
+    <span id="toast-message">준비 중인 게임입니다!</span>
+  </div>
+
+  <script type="module" src="./assets/js/portal.js"></script>
+</body>
+</html>
