@@ -15,10 +15,10 @@ export const GAMES = [
   {
     id: 'galaga',
     number: '02',
-    title: '갤러그 (GALAGA)',
-    description: '우주 해충 편대를 격추하고 스테이지를 클리어하는 레트로 아케이드 슈팅 게임입니다.',
+    title: '네온 갤러그 (NEON GALAGA)',
+    description: '우주 해충 편대의 돌진 공격을 피하고 듀얼 파이터 파워업으로 격추하는 레트로 아케이드 슈팅 게임입니다.',
     icon: '🚀',
     path: './games/galaga/index.html',
-    ready: false // 추후 갤러그 완성 후 true로 변경하면 즉시 실행됩니다!
+    ready: true
   }
 ];

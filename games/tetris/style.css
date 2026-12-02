@@ -286,27 +286,11 @@ body {
 }
 
 @media (max-width: 640px) {
-  .game-stage {
-    gap: 8px;
-  }
-  .side-panel {
-    width: 92px;
-  }
-  .panel-box {
-    padding: 8px 4px;
-  }
-  #hold-canvas, #next-canvas {
-    width: 76px;
-    height: 60px;
-  }
-  #game-canvas {
-    width: 220px;
-    height: 440px;
-  }
-  .controls-guide {
-    display: none;
-  }
-  .touch-controls {
-    display: flex;
-  }
+  .game-stage { gap: 8px; }
+  .side-panel { width: 92px; }
+  .panel-box { padding: 8px 4px; }
+  #hold-canvas, #next-canvas { width: 76px; height: 60px; }
+  #game-canvas { width: 220px; height: 440px; }
+  .controls-guide { display: none; }
+  .touch-controls { display: flex; }
 }

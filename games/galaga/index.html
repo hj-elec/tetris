@@ -2,35 +2,65 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GALAGA - 준비 중</title>
-  <style>
-    body {
-      background: #070913;
-      color: #fff;
-      font-family: 'Pretendard', sans-serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      gap: 20px;
-      text-align: center;
-    }
-    h1 { color: #ff2a85; }
-    a {
-      padding: 12px 24px;
-      background: #00f3ff;
-      color: #06080f;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON GALAGA</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <h1>🚀 갤러그 (GALAGA) 준비 중</h1>
-  <p>이 폴더(<code>games/galaga/</code>)에 갤러그 게임 파일을 넣으면 바로 연결됩니다.</p>
-  <a href="../../index.html">← 게임 목록으로 돌아가기</a>
+  <div class="app-container">
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="home-btn" title="게임 목록으로 돌아가기">🏠 목록</a>
+        <h1 class="logo">NEON <span>GALAGA</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-sound" class="icon-btn" title="음소거 토글">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="일시정지 (P)">⏸️</button>
+      </div>
+    </header>
+
+    <!-- 상단 HUD 바 -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">STAGE</span>
+        <span id="stage" class="hud-value">1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">LIVES</span>
+        <span id="lives" class="hud-value">🚀🚀🚀</span>
+      </div>
+    </div>
+
+    <!-- 메인 슈팅 캔버스 -->
+    <main class="board-wrapper">
+      <canvas id="galaga-canvas" width="480" height="620"></canvas>
+
+      <div id="overlay" class="overlay">
+        <h2 id="overlay-title">NEON GALAGA</h2>
+        <p id="overlay-desc">← → 이동 / Space 발사<br/>아이템을 획득해 듀얼 파이터로 진화하세요!</p>
+        <button id="btn-start" class="primary-btn">출격하기</button>
+      </div>
+    </main>
+
+    <!-- 데스크톱 하단 가이드 -->
+    <div class="controls-bar">
+      <span>이동: <b>← →</b> 또는 <b>A / D</b></span>
+      <span>발사: <b>Space</b> (자동 연사 지원)</span>
+      <span>일시정지: <b>P</b></span>
+    </div>
+
+    <!-- 모바일 / 터치 컨트롤 -->
+    <footer class="touch-controls">
+      <button class="touch-btn" id="touch-left">◀ 왼쪽</button>
+      <button class="touch-btn fire" id="touch-fire">🔥 발사</button>
+      <button class="touch-btn" id="touch-right">오른쪽 ▶</button>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

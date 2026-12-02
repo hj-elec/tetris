@@ -17,27 +17,13 @@ const btnStart = document.getElementById('btn-start');
 const btnPause = document.getElementById('btn-pause');
 const btnSound = document.getElementById('btn-sound');
 
-let board = [];
-let bag = [];
-let currentPiece = null;
-let nextType = null;
-let holdType = null;
-let canHold = true;
-
-let score = 0;
-let level = 1;
-let lines = 0;
-
-let isRunning = false;
-let isPaused = false;
-let isGameOver = false;
-let lastTime = 0;
-let dropCounter = 0;
+let board = [], bag = [], currentPiece = null, nextType = null, holdType = null, canHold = true;
+let score = 0, level = 1, lines = 0;
+let isRunning = false, isPaused = false, isGameOver = false, lastTime = 0, dropCounter = 0;
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
 }
-
 function refillBag() {
   const types = Object.keys(SHAPES);
   for (let i = types.length - 1; i > 0; i--) {
@@ -46,43 +32,30 @@ function refillBag() {
   }
   bag.push(...types);
 }
-
 function getNextFromBag() {
   if (bag.length < 3) refillBag();
   return bag.shift();
 }
-
 function createPiece(type) {
   const matrix = SHAPES[type].map(row => [...row]);
-  return {
-    type,
-    matrix,
-    x: Math.floor((COLS - matrix[0].length) / 2),
-    y: 0
-  };
+  return { type, matrix, x: Math.floor((COLS - matrix[0].length) / 2), y: 0 };
 }
-
 function isValidPosition(matrix, offsetX, offsetY) {
   for (let r = 0; r < matrix.length; r++) {
     for (let c = 0; c < matrix[r].length; c++) {
       if (!matrix[r][c]) continue;
-      const newX = offsetX + c;
-      const newY = offsetY + r;
+      const newX = offsetX + c, newY = offsetY + r;
       if (newX < 0 || newX >= COLS || newY >= ROWS) return false;
       if (newY >= 0 && board[newY][newX]) return false;
     }
   }
   return true;
 }
-
 function getGhostY() {
   let ghostY = currentPiece.y;
-  while (isValidPosition(currentPiece.matrix, currentPiece.x, ghostY + 1)) {
-    ghostY++;
-  }
+  while (isValidPosition(currentPiece.matrix, currentPiece.x, ghostY + 1)) ghostY++;
   return ghostY;
 }
-
 function rotateMatrix(matrix, dir) {
   const N = matrix.length;
   const result = Array.from({ length: N }, () => Array(N).fill(0));
@@ -94,12 +67,9 @@ function rotateMatrix(matrix, dir) {
   }
   return result;
 }
-
 function rotatePiece(dir = 1) {
   const rotated = rotateMatrix(currentPiece.matrix, dir);
-  const kicks = [0, -1, 1, -2, 2];
-
-  for (const offset of kicks) {
+  for (const offset of [0, -1, 1, -2, 2]) {
     if (isValidPosition(rotated, currentPiece.x + offset, currentPiece.y)) {
       currentPiece.matrix = rotated;
       currentPiece.x += offset;
@@ -108,7 +78,6 @@ function rotatePiece(dir = 1) {
     }
   }
 }
-
 function movePiece(dx, dy) {
   if (isValidPosition(currentPiece.matrix, currentPiece.x + dx, currentPiece.y + dy)) {
     currentPiece.x += dx;
@@ -118,7 +87,6 @@ function movePiece(dx, dy) {
   }
   return false;
 }
-
 function hardDrop() {
   const ghostY = getGhostY();
   score += (ghostY - currentPiece.y) * 2;
@@ -126,12 +94,10 @@ function hardDrop() {
   sound.drop();
   lockPiece();
 }
-
 function holdPiece() {
   if (!canHold) return;
   sound.hold();
   const currentType = currentPiece.type;
-
   if (!holdType) {
     holdType = currentType;
     spawnNextPiece();
@@ -140,29 +106,20 @@ function holdPiece() {
     holdType = currentType;
     currentPiece = createPiece(temp);
   }
-
   canHold = false;
   renderer.renderSideCanvases(holdType, nextType);
 }
-
 function lockPiece() {
   currentPiece.matrix.forEach((row, r) => {
     row.forEach((val, c) => {
-      if (val) {
-        const y = currentPiece.y + r;
-        const x = currentPiece.x + c;
-        if (y >= 0) board[y][x] = currentPiece.type;
-      }
+      if (val && currentPiece.y + r >= 0) board[currentPiece.y + r][currentPiece.x + c] = currentPiece.type;
     });
   });
-
   clearLines();
   spawnNextPiece();
 }
-
 function clearLines() {
   let clearedCount = 0;
-
   for (let r = ROWS - 1; r >= 0; r--) {
     if (board[r].every(cell => cell !== null)) {
       renderer.spawnClearParticles(r, board[r]);
@@ -172,7 +129,6 @@ function clearLines() {
       r++;
     }
   }
-
   if (clearedCount > 0) {
     sound.clear(clearedCount);
     lines += clearedCount;
@@ -181,24 +137,18 @@ function clearLines() {
     updateHUD();
   }
 }
-
 function spawnNextPiece() {
   currentPiece = createPiece(nextType);
   nextType = getNextFromBag();
   canHold = true;
   renderer.renderSideCanvases(holdType, nextType);
-
-  if (!isValidPosition(currentPiece.matrix, currentPiece.x, currentPiece.y)) {
-    triggerGameOver();
-  }
+  if (!isValidPosition(currentPiece.matrix, currentPiece.x, currentPiece.y)) triggerGameOver();
 }
-
 function updateHUD() {
   scoreEl.textContent = score.toLocaleString();
   levelEl.textContent = level;
   linesEl.textContent = lines;
 }
-
 function triggerGameOver() {
   isGameOver = true;
   isRunning = false;
@@ -208,32 +158,22 @@ function triggerGameOver() {
   btnStart.textContent = '다시 시작';
   overlay.classList.remove('hidden');
 }
-
 function startGame() {
   sound.init();
   board = createBoard();
   bag = [];
-  score = 0;
-  level = 1;
-  lines = 0;
-  holdType = null;
-  isGameOver = false;
-  isPaused = false;
-  isRunning = true;
-
+  score = 0; level = 1; lines = 0; holdType = null;
+  isGameOver = false; isPaused = false; isRunning = true;
   nextType = getNextFromBag();
   spawnNextPiece();
   updateHUD();
-
   overlay.classList.add('hidden');
   lastTime = performance.now();
   requestAnimationFrame(gameLoop);
 }
-
 function togglePause() {
   if (!isRunning || isGameOver) return;
   isPaused = !isPaused;
-
   if (isPaused) {
     overlayTitle.textContent = '일시정지';
     overlayDesc.textContent = 'P 키 또는 버튼을 눌러 계속하기';
@@ -245,33 +185,23 @@ function togglePause() {
     requestAnimationFrame(gameLoop);
   }
 }
-
 function gameLoop(time = 0) {
   if (!isRunning || isPaused) return;
-
   const deltaTime = time - lastTime;
   lastTime = time;
   dropCounter += deltaTime;
-
   const dropInterval = Math.max(100, 1000 - (level - 1) * 90);
   if (dropCounter > dropInterval) {
-    if (!movePiece(0, 1)) {
-      lockPiece();
-    }
+    if (!movePiece(0, 1)) lockPiece();
     dropCounter = 0;
   }
-
   renderer.renderBoard(board, currentPiece, getGhostY());
   requestAnimationFrame(gameLoop);
 }
 
 document.addEventListener('keydown', e => {
-  if (e.code === 'KeyP') {
-    togglePause();
-    return;
-  }
+  if (e.code === 'KeyP') { togglePause(); return; }
   if (!isRunning || isPaused) return;
-
   switch (e.code) {
     case 'ArrowLeft': movePiece(-1, 0); break;
     case 'ArrowRight': movePiece(1, 0); break;
@@ -294,33 +224,20 @@ document.addEventListener('keydown', e => {
   }
 });
 
-btnStart.addEventListener('click', () => {
-  if (isPaused) togglePause();
-  else startGame();
-});
-
+btnStart.addEventListener('click', () => isPaused ? togglePause() : startGame());
 btnPause.addEventListener('click', togglePause);
-
 btnSound.addEventListener('click', () => {
-  const muted = sound.toggleMute();
-  btnSound.textContent = muted ? '🔇' : '🔊';
+  btnSound.textContent = sound.toggleMute() ? '🔇' : '🔊';
 });
-
 document.querySelectorAll('.touch-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     if (!isRunning || isPaused) return;
     const action = btn.dataset.action;
     if (action === 'left') movePiece(-1, 0);
     if (action === 'right') movePiece(1, 0);
-    if (action === 'down') {
-      if (movePiece(0, 1)) score += 1;
-      updateHUD();
-    }
+    if (action === 'down') { if (movePiece(0, 1)) score += 1; updateHUD(); }
     if (action === 'rotate') rotatePiece(1);
-    if (action === 'hardDrop') {
-      hardDrop();
-      updateHUD();
-    }
+    if (action === 'hardDrop') { hardDrop(); updateHUD(); }
     if (action === 'hold') holdPiece();
   });
 });

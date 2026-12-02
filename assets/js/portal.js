@@ -43,7 +43,6 @@ function renderGameCards() {
     gameGrid.appendChild(card);
   });
 
-  // 준비 중 버튼 클릭 이벤트
   document.querySelectorAll('.play-btn.disabled').forEach((btn) => {
     btn.addEventListener('click', () => {
       const title = btn.dataset.title;
